@@ -9,6 +9,10 @@ app.get('/health', function (_, res) {
   res.sendStatus(200);
 });
 
+app.get('/', (_req, res) => {
+  res.json({ service: 'calculator', endpoints: ['/health', '/api/v1/add', '/api/v1/subtract', '/api/v1/multiply', '/api/v1/divide'] });
+});
+
 // Parse a query parameter into a finite number.
 // Returns null if the value is missing, empty, repeated (array), or not numeric.
 function parseOperand(v: unknown): number | null {
